@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Agente Cognitivo AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0f172a; color: white; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    </style>
+</head>
+<body class="min-h-screen p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+                    🎙️ IA Voice Control Panel
+                </h1>
+                <p class="text-slate-400">Monitoreo en tiempo real y análisis de sentimiento</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-full glass">
+                    <div class="w-3 h-3 bg-emerald-500 rounded-full pulse"></div>
+                    <span class="text-sm font-medium">Servidor Online</span>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center">
+                    👤
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="p-6 rounded-2xl glass">
+                <p class="text-slate-400 text-sm mb-1">Llamadas Hoy</p>
+                <p class="text-3xl font-bold">128</p>
+            </div>
+            <div class="p-6 rounded-2xl glass border-b-4 border-emerald-500">
+                <p class="text-slate-400 text-sm mb-1">Sentimiento Promedio</p>
+                <p class="text-3xl font-bold">Positivo</p>
+            </div>
+            <div class="p-6 rounded-2xl glass">
+                <p class="text-slate-400 text-sm mb-1">Citas Agendadas</p>
+                <p class="text-3xl font-bold">42</p>
+            </div>
+            <div class="p-6 rounded-2xl glass">
+                <p class="text-slate-400 text-sm mb-1">Latencia Media</p>
+                <p class="text-3xl font-bold text-blue-400">320ms</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Feed de Actividad -->
+            <div class="lg:col-span-2 space-y-6">
+                <h2 class="text-xl font-semibold mb-4">Llamadas Activas</h2>
+                <div class="space-y-4">
+                    <!-- Call card -->
+                    <div class="p-6 rounded-2xl glass hover:bg-slate-800 transition-colors">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-2xl">⚡</div>
+                                <div>
+                                    <p class="font-semibold">+34 600 XXX 000</p>
+                                    <p class="text-sm text-slate-400">Cliente detectado: Juan Pérez</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-lg text-xs font-bold uppercase">En Curso</span>
+                        </div>
+                        <div class="bg-slate-900/50 p-4 rounded-xl text-sm italic text-slate-300">
+                            "Entiendo, Juan. Estoy verificando el estado de tu pedido #TRK992..."
+                        </div>
+                    </div>
+
+                    <!-- Call card 2 -->
+                    <div class="p-6 rounded-2xl glass opacity-50">
+                        <div class="flex justify-between items-start mb-4">
+                             <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-slate-700 flex items-center justify-center text-2xl">📞</div>
+                                <div>
+                                    <p class="font-semibold">+34 912 XXX 444</p>
+                                    <p class="text-sm text-slate-400">Desconocido</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 bg-slate-700 text-slate-400 rounded-lg text-xs font-bold uppercase">Finalizada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Control / Configuración -->
+            <div>
+                <h2 class="text-xl font-semibold mb-4">Acciones Rápidas</h2>
+                <div class="p-6 rounded-2xl glass space-y-4">
+                    <button class="w-full py-3 bg-blue-600 hover:bg-blue-500 rounded-xl font-semibold transition-all">
+                        Cargar Manuales PDF
+                    </button>
+                    <button class="w-full py-3 bg-slate-700 hover:bg-slate-600 rounded-xl font-semibold transition-all">
+                        Ver Logs del Sistema
+                    </button>
+                    <hr class="border-slate-700 my-4">
+                    <div class="space-y-2">
+                        <p class="text-xs text-slate-500 uppercase font-bold">Estado de Herramientas</p>
+                        <div class="flex justify-between text-sm">
+                            <span>CRM Salesforce</span>
+                            <span class="text-emerald-500">Conectado</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span>Google Calendar</span>
+                            <span class="text-emerald-500">Conectado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
